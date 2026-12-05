@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "freight-ai-governance-framework"
+version = "1.0.0"
+description = "Zero-dependency 12-Factor Freight AI Governance & TMS Data-Readiness Scoring Engine by Strong Tower Consulting, LLC."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "Scott Elliott" }
+]
+keywords = [
+  "freight-ai",
+  "ai-governance",
+  "strong-tower-consulting",
+  "tms",
+  "trucking",
+  "logistics",
+  "supply-chain",
+  "data-readiness",
+  "sql",
+  "edi"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance"
+]
+
+[project.urls]
+Homepage = "https://strongtoweronline.com/ai-consulting"
+Documentation = "https://stjmelliott.github.io/freight-ai-governance-framework/"
+Repository = "https://github.com/stjmelliott/freight-ai-governance-framework"
+Scorecard = "https://strongtoweronline.com/calculators/freight-ai-governance-scorecard"
+
+[project.scripts]
+freight-ai-gov-py = "python.governance_engine:main"
+
+[tool.setuptools]
+packages = ["python"]

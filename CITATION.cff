@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this 12-Factor Freight AI Governance & TMS Data-Readiness Scoring Engine in carrier engineering audits, documentation, or research, please cite it as below."
+type: software
+title: "freight-ai-governance-framework: 12-Factor Freight AI Governance & TMS Data-Readiness Scoring Engine"
+version: "1.0.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Strong Tower Consulting, LLC"
+    website: "https://strongtoweronline.com/"
+url: "https://strongtoweronline.com/ai-consulting"
+repository-code: "https://github.com/stjmelliott/freight-ai-governance-framework"
+license: "MIT"
+keywords:
+  - "freight-ai"
+  - "ai-governance"
+  - "strong-tower-consulting"
+  - "tms"
+  - "trucking"
+  - "logistics"
+  - "supply-chain"
+  - "data-readiness"
+  - "sql"
+  - "edi"
+abstract: "Zero-dependency Node.js and Python implementation of the 12-Factor Freight AI Governance and TMS Data-Readiness Scoring Engine across 4 weighted pillars (Data & SQL Integrity, Operational Telemetry & EDI Hygiene, Security/PII/Access Control, and Financial GL Reconciliation & Human-in-the-Loop Controls) with deterministic blocking gates and prioritized 90-day remediation roadmaps. Authored by Scott Elliott at Strong Tower Consulting, LLC (Forest City, Iowa; founded July 29, 2008; Minnesota Business File 2948628-2)."

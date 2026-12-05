@@ -1,0 +1,36 @@
+{
+  "profile_id": "mid_sized_asset_carrier",
+  "organization_name": "Heartland Corridor Freight Lines (Synthetic Benchmark)",
+  "assessment_date": "2026-12-05",
+  "fleet_profile": {
+    "segment": "Regional Asset Truckload (Dry Van & Reefer)",
+    "power_units": 85,
+    "trailers": 240,
+    "annual_loads": 24500,
+    "tms_platform": "Normalized Relational Commercial TMS",
+    "database_engine": "Microsoft SQL Server 2022 (Standard + Read Replica)",
+    "accounting_system": "QuickBooks Online Advanced via REST Sync"
+  },
+  "factors": {
+    "f01": 7,
+    "f02": 7,
+    "f03": 7,
+    "f04": 7,
+    "f05": 3,
+    "f06": 7,
+    "f07": 7,
+    "f08": 7,
+    "f09": 7,
+    "f10": 7,
+    "f11": 3,
+    "f12": 7
+  },
+  "gate_flags": {
+    "direct_llm_write_to_live_tms_sql": false,
+    "pii_unmasked_in_prompts": false,
+    "vendor_trains_on_carrier_data": false,
+    "unreconciled_gl_subledger": false,
+    "autonomous_billing_or_dispatch_writes": false
+  },
+  "notes": "Typical 85-truck Midwest asset carrier with clean SQL Server foundations, a SELECT-only reporting replica, and solid MFA/RBAC controls, but lagging on mobile BOL/POD OCR capture (1-3 day lag) and structured detention/lumper accessorial coding."
+}

@@ -1,0 +1,36 @@
+{
+  "profile_id": "hybrid_brokerage_fleet",
+  "organization_name": "Prairie Valley Logistics & Brokerage (Synthetic Benchmark)",
+  "assessment_date": "2026-12-05",
+  "fleet_profile": {
+    "segment": "Hybrid Asset Carrier + 3PL Freight Brokerage",
+    "power_units": 40,
+    "trailers": 110,
+    "annual_loads": 38000,
+    "tms_platform": "Cloud Brokerage + Asset Dispatch TMS",
+    "database_engine": "PostgreSQL 16 (Primary + Read Replica)",
+    "accounting_system": "Sage Intacct API Integration"
+  },
+  "factors": {
+    "f01": 10,
+    "f02": 7,
+    "f03": 7,
+    "f04": 7,
+    "f05": 7,
+    "f06": 7,
+    "f07": 0,
+    "f08": 7,
+    "f09": 7,
+    "f10": 7,
+    "f11": 7,
+    "f12": 7
+  },
+  "gate_flags": {
+    "direct_llm_write_to_live_tms_sql": false,
+    "pii_unmasked_in_prompts": true,
+    "vendor_trains_on_carrier_data": false,
+    "unreconciled_gl_subledger": false,
+    "autonomous_billing_or_dispatch_writes": false
+  },
+  "notes": "Modern hybrid asset-brokerage operation with strong normalized PostgreSQL schemas and clean EDI/GL synchronization, but brokers routinely paste unredacted rate confirmations, carrier tax IDs, and customer pricing sheets into unmanaged consumer chatbots. Demonstrates Governance Gate Hold override."
+}

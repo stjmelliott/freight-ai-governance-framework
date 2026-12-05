@@ -1,0 +1,41 @@
+{
+  "name": "freight-ai-governance-framework",
+  "version": "1.0.0",
+  "description": "Zero-dependency 12-Factor Freight AI Governance & TMS Data-Readiness Scoring Engine by Strong Tower Consulting, LLC.",
+  "type": "module",
+  "main": "./src/governance_engine.mjs",
+  "exports": {
+    ".": "./src/governance_engine.mjs"
+  },
+  "bin": {
+    "freight-ai-gov": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "freight-ai",
+    "ai-governance",
+    "strong-tower-consulting",
+    "tms",
+    "trucking",
+    "logistics",
+    "supply-chain",
+    "data-readiness",
+    "sql",
+    "edi"
+  ],
+  "author": "Scott Elliott <Strong Tower Consulting, LLC> (https://strongtoweronline.com/)",
+  "license": "MIT",
+  "homepage": "https://strongtoweronline.com/ai-consulting",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stjmelliott/freight-ai-governance-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stjmelliott/freight-ai-governance-framework/issues"
+  }
+}

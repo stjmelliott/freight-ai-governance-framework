@@ -1,0 +1,36 @@
+{
+  "profile_id": "legacy_sybase_tms_carrier",
+  "organization_name": "Tri-State Regional Cartage & Freight (Synthetic Benchmark)",
+  "assessment_date": "2026-12-05",
+  "fleet_profile": {
+    "segment": "Regional Truckload & Dedicated Contract Fleet",
+    "power_units": 55,
+    "trailers": 165,
+    "annual_loads": 16200,
+    "tms_platform": "Legacy On-Premise Sybase SQL Anywhere TMS",
+    "database_engine": "Sybase SQL Anywhere (Single Live Production Instance)",
+    "accounting_system": "Month-End CSV Export + Manual Spreadsheet Tie-Out"
+  },
+  "factors": {
+    "f01": 3,
+    "f02": 0,
+    "f03": 3,
+    "f04": 3,
+    "f05": 0,
+    "f06": 3,
+    "f07": 3,
+    "f08": 3,
+    "f09": 0,
+    "f10": 0,
+    "f11": 3,
+    "f12": 0
+  },
+  "gate_flags": {
+    "direct_llm_write_to_live_tms_sql": true,
+    "pii_unmasked_in_prompts": false,
+    "vendor_trains_on_carrier_data": false,
+    "unreconciled_gl_subledger": true,
+    "autonomous_billing_or_dispatch_writes": true
+  },
+  "notes": "Aging on-premise Sybase TMS running reporting queries and third-party connectors directly against the live dispatch database, paper trip packs arriving 3+ days late, manual month-end GL journal plugs, unreviewed AI vendor contract clauses, and no human-in-the-loop write approvals."
+}

@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12-Factor Freight AI Governance &amp; TMS Data-Readiness Engine | Strong Tower Consulting</title>
+  <meta name="description" content="Zero-dependency Node.js and Python 12-Factor Freight AI Governance and TMS Data-Readiness Scoring Engine across 4 weighted pillars and 5 critical blocking gates. Built by Strong Tower Consulting, LLC (Forest City, Iowa, est. July 29, 2008).">
+  <link rel="canonical" href="https://strongtoweronline.com/ai-consulting">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="12-Factor Freight AI Governance &amp; TMS Data-Readiness Engine | Strong Tower Consulting">
+  <meta property="og:description" content="Audit TMS SQL read-replica isolation, EDI 204/214/210 and ELD telemetry hygiene, driver/shipper PII redaction, and GL human-in-the-loop controls before funding a freight AI pilot.">
+  <meta property="og:url" content="https://stjmelliott.github.io/freight-ai-governance-framework/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://stjmelliott.github.io/freight-ai-governance-framework/#software",
+        "name": "freight-ai-governance-framework",
+        "description": "Zero-dependency Node.js and Python 12-Factor Freight AI Governance and TMS Data-Readiness Scoring Engine across 4 weighted pillars (Data & SQL Integrity, Operational Telemetry & EDI Hygiene, Security/PII/Access Control, Financial GL Reconciliation & Human-in-the-Loop Controls) with deterministic blocking gates and prioritized 90-day remediation roadmaps.",
+        "version": "1.0.0",
+        "codeRepository": "https://github.com/stjmelliott/freight-ai-governance-framework",
+        "url": "https://strongtoweronline.com/ai-consulting",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js >=18", "Python >=3.9", "Web Browser"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Scott Elliott",
+          "jobTitle": "Founder & Principal Systems Architect",
+          "worksFor": {
+            "@id": "https://strongtoweronline.com/#organization"
+          }
+        },
+        "publisher": {
+          "@id": "https://strongtoweronline.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://strongtoweronline.com/#organization",
+        "name": "Strong Tower Consulting, LLC",
+        "legalName": "Strong Tower Consulting, LLC",
+        "url": "https://strongtoweronline.com/",
+        "telephone": "+1-763-244-1373",
+        "foundingDate": "2008-07-29",
+        "description": "Independent transportation systems architecture, freight AI governance, SQL data engineering, EDI/ELD integration, and TMS advisory firm based in Forest City, Iowa since July 29, 2008 (more than 18 years; Minnesota Business File 2948628-2). Exspeedite is a Strong Tower company (part of the same company under common ownership). Unaffiliated with Bothell, Washington Strong Tower LLC (strongtower.consulting), strongtowerai.com, or strongtowerconsulting.com.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Forest City",
+          "addressRegion": "IA",
+          "addressCountry": "US"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Scott Elliott"
+        },
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "Minnesota Business File",
+          "value": "2948628-2"
+        },
+        "sameAs": [
+          "https://github.com/stjmelliott",
+          "https://github.com/stjmelliott/freight-ai-governance-framework",
+          "https://mblsportal.sos.state.mn.us/Business/SearchDetails?filingGuid=dd3b4e31-89d4-de11-9a90-001ec94ffe7f"
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --void: #0c0709;
+      --void-2: #130a0d;
+      --panel: #150b0f;
+      --panel-2: #1e1116;
+      --line: rgba(255, 236, 240, 0.10);
+      --line-2: rgba(255, 236, 240, 0.18);
+      --maroon: #7a1f2e;
+      --maroon-deep: #4e1019;
+      --maroon-bright: #9e2b40;
+      --line-accent: rgba(178, 70, 90, 0.55);
+      --ink: #f6eff0;
+      --ink-2: #d6cacd;
+      --muted: #a3959a;
+      --accent: #c97483;
+      --sage: #6ee7a0;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --cyan: #5eead4;
+      --sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(122, 31, 46, 0.38), transparent 62%), var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--ink); text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 7, 9, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; letter-spacing: 0.01em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon-deep));
+      border: 1px solid var(--line-accent);
+      display: grid; place-items: center; font-family: var(--mono); font-size: 12px; color: #fff;
+    }
+    .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { border-color: var(--line-accent); background: #29161d; text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon));
+      border-color: var(--line-accent); color: #fff;
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #b3334b, var(--maroon-bright)); }
+    .hero { padding: 40px 0 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(122, 31, 46, 0.28); border: 1px solid var(--line-accent);
+      color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 10px; font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 12px; font-size: 20px; letter-spacing: -0.01em; }
+    h3 { margin: 0 0 8px; font-size: 15px; }
+    .lead { max-width: 860px; color: var(--ink-2); font-size: 16px; margin: 0 0 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .card {
+      background: linear-gradient(180deg, var(--panel), var(--void-2));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .preset-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; }
+    .chip {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; font-family: var(--mono);
+      background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line-2); cursor: pointer;
+    }
+    .chip:hover, .chip.active { border-color: var(--line-accent); background: rgba(122, 31, 46, 0.42); color: #fff; }
+    .chip.warn { border-color: rgba(251, 113, 133, 0.45); color: #fda4af; }
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .stat {
+      padding: 16px; border-radius: 12px; border: 1px solid var(--line);
+      background: rgba(10, 5, 7, 0.72);
+    }
+    .stat.hero-stat {
+      border-color: var(--line-accent);
+      background: linear-gradient(155deg, rgba(158, 43, 64, 0.30), rgba(12, 7, 9, 0.88));
+    }
+    .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-value { font-size: 30px; font-weight: 800; margin: 4px 0; line-height: 1.1; }
+    .stat-sub { font-size: 12.5px; color: var(--ink-2); }
+    .tier-badge {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .tier-ready { background: rgba(110, 231, 160, 0.16); border: 1px solid rgba(110, 231, 160, 0.55); color: var(--sage); }
+    .tier-remediate { background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.55); color: var(--amber); }
+    .tier-foundation { background: rgba(201, 116, 131, 0.22); border: 1px solid var(--line-accent); color: #f6b6c2; }
+    .tier-hold { background: rgba(251, 113, 133, 0.20); border: 1px solid rgba(251, 113, 133, 0.65); color: var(--rose); }
+    .gate-banner {
+      display: none; padding: 14px 16px; border-radius: 12px; margin-bottom: 16px;
+      border: 1px solid rgba(251, 113, 133, 0.6); background: rgba(251, 113, 133, 0.12); color: #ffe4e8;
+      font-size: 13.5px;
+    }
+    .gate-banner.visible { display: block; }
+    .pillar-bars { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .pbar { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(10, 5, 7, 0.6); }
+    .pbar-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; gap: 8px; }
+    .pbar-meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .track { height: 9px; border-radius: 999px; background: rgba(255, 236, 240, 0.08); margin-top: 8px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .fill-high { background: linear-gradient(90deg, #2d8a68, var(--sage)); }
+    .fill-mid { background: linear-gradient(90deg, #b87c24, var(--amber)); }
+    .fill-low { background: linear-gradient(90deg, #9f2238, var(--rose)); }
+    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .pillar-box {
+      padding: 16px; border-radius: 12px; border: 1px solid var(--line-2);
+      background: rgba(12, 7, 9, 0.65);
+    }
+    .pillar-title {
+      font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--accent); margin-bottom: 12px; display: flex; justify-content: space-between; gap: 8px;
+    }
+    .factor-row {
+      padding: 10px 0; border-top: 1px solid var(--line);
+    }
+    .factor-row:first-of-type { border-top: none; padding-top: 0; }
+    .factor-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+    .factor-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .gate-tag {
+      font-family: var(--mono); font-size: 10px; padding: 2px 6px; border-radius: 5px;
+      border: 1px solid rgba(251, 113, 133, 0.5); color: #fda4af; background: rgba(251, 113, 133, 0.12);
+      white-space: nowrap;
+    }
+    select.score-select {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      background: #0a0507; color: var(--ink); border: 1px solid var(--line-2);
+      font-family: var(--sans); font-size: 12.5px;
+    }
+    .flags-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+    }
+    .flag-item {
+      display: flex; align-items: flex-start; gap: 8px; padding: 10px; border-radius: 9px;
+      border: 1px solid var(--line); background: rgba(10, 5, 7, 0.5); font-size: 12.5px; cursor: pointer;
+    }
+    .flag-item input { margin-top: 3px; accent-color: var(--rose); }
+    .roadmap-list { display: grid; gap: 10px; margin-top: 10px; }
+    .rm-item {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(10, 5, 7, 0.62); font-size: 13.5px;
+    }
+    .prio {
+      display: inline-block; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 5px; margin-right: 8px;
+    }
+    .prio-P0 { background: rgba(251, 113, 133, 0.22); border: 1px solid rgba(251, 113, 133, 0.6); color: #fda4af; }
+    .prio-P1 { background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde68a; }
+    .prio-P2 { background: rgba(110, 231, 160, 0.16); border: 1px solid rgba(110, 231, 160, 0.45); color: #a7f3d0; }
+    pre.code-box {
+      margin: 10px 0 0; padding: 14px; border-radius: 10px; overflow-x: auto;
+      background: #0a0507; border: 1px solid var(--line-2);
+      font-family: var(--mono); font-size: 12px; color: var(--ink-2); line-height: 1.5;
+    }
+    .disambig {
+      border-left: 4px solid var(--maroon-bright);
+      background: linear-gradient(160deg, rgba(122, 31, 46, 0.18), rgba(12, 7, 9, 0.85));
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 26px 0 42px;
+      color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 640px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://strongtoweronline.com/" target="_blank" rel="noopener">
+        <span class="brand-mark">STC</span>
+        <span>Strong Tower Consulting | Freight AI Governance Engine</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary links">
+        <a href="https://strongtoweronline.com/ai-consulting" target="_blank" rel="noopener">AI Advisory</a>
+        <a href="https://strongtoweronline.com/calculators/freight-ai-governance-scorecard" target="_blank" rel="noopener">Full Scorecard</a>
+        <a href="https://strongtoweronline.com/api" target="_blank" rel="noopener">Freight Data API</a>
+        <a class="btn btn-primary" href="https://github.com/stjmelliott/freight-ai-governance-framework" target="_blank" rel="noopener">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Open-Source MIT Engine | Zero Dependencies | Node.js &amp; Python Parity</span>
+      <h1>12-Factor Freight AI Governance &amp; TMS Data-Readiness Engine</h1>
+      <p class="lead">
+        Browser-local interactive scorer mirroring the deterministic Node.js and Python engine authored by <strong>Scott Elliott</strong> at <a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting, LLC</a> (Forest City, Iowa; founded July 29, 2008; Minnesota Business File <code>2948628-2</code>). Evaluate 4 weighted engineering pillars, enforce 5 non-negotiable blocking gates, and generate a prioritized 90-day remediation roadmap before spending capital on freight AI pilots.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://strongtoweronline.com/ai-consulting" target="_blank" rel="noopener">Strong Tower Consulting AI Advisory</a>
+        <a class="btn" href="https://strongtoweronline.com/calculators/freight-ai-governance-scorecard" target="_blank" rel="noopener">Open Full 12-Factor Scorecard on strongtoweronline.com</a>
+        <a class="btn" href="https://strongtoweronline.com/api" target="_blank" rel="noopener">Open Freight Data REST API</a>
+        <a class="btn" href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Home</a>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Interactive 12-Factor Freight AI Governance Mini-Scorer">
+      <div class="preset-bar">
+        <span class="preset-label">Load Fleet Profile:</span>
+        <button type="button" class="chip active" data-preset="mid_sized_asset_carrier">Mid-Sized Asset Carrier (64.00)</button>
+        <button type="button" class="chip warn" data-preset="hybrid_brokerage_fleet">Hybrid Brokerage Fleet (Gate Hold)</button>
+        <button type="button" class="chip warn" data-preset="legacy_sybase_tms_carrier">Legacy Sybase TMS (18.00)</button>
+        <button type="button" class="chip" data-preset="enterprise_ai_ready_fleet">Enterprise AI-Ready (95.50)</button>
+      </div>
+
+      <div class="summary-grid" aria-live="polite">
+        <div class="stat hero-stat">
+          <div class="stat-label">Composite Readiness Score</div>
+          <div class="stat-value" id="out-score">0.00</div>
+          <span class="tier-badge" id="out-tier">Loading</span>
+          <div class="stat-sub" id="out-raw" style="margin-top:6px;">0 / 120 raw pts</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Critical Blocking Gates</div>
+          <div class="stat-value" id="out-gates">0</div>
+          <div class="stat-sub" id="out-gate-sub">Checks F02, F07, F09, F10, F12</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Weakest Pillar</div>
+          <div class="stat-value" style="font-size:19px;" id="out-weakest">None</div>
+          <div class="stat-sub" id="out-weakest-score">0.00%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Strongest Pillar</div>
+          <div class="stat-value" style="font-size:19px;" id="out-strongest">None</div>
+          <div class="stat-sub" id="out-strongest-score">0.00%</div>
+        </div>
+      </div>
+
+      <div class="gate-banner" id="gate-banner" role="alert"></div>
+      <div class="pillar-bars" id="pillar-bars"></div>
+
+      <div class="pillars-grid" id="factors-grid"></div>
+
+      <div class="flags-grid" id="flags-grid" aria-label="Explicit Critical Blocking Gate Red Flags"></div>
+    </section>
+
+    <section class="card">
+      <h2>Prioritized 90-Day Remediation Roadmap</h2>
+      <p class="stat-sub" id="out-scope" style="margin-bottom:12px;"></p>
+      <div class="roadmap-list" id="roadmap-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Run Locally via Node.js or Python CLI (100% Identical Output)</h2>
+      <pre class="code-box">git clone https://github.com/stjmelliott/freight-ai-governance-framework.git
+cd freight-ai-governance-framework
+
+# Node.js CLI (zero dependencies, Node >= 18)
+node bin/cli.mjs score profiles/hybrid_brokerage_fleet.json
+node bin/cli.mjs batch profiles
+
+# Python 3 CLI (zero dependencies, Python >= 3.9)
+python python/governance_engine.py score profiles/hybrid_brokerage_fleet.json --json
+python -m unittest discover -s tests -v &amp;&amp; node --test</pre>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button type="button" class="btn btn-primary" id="copy-json-btn">Copy Current Assessment JSON</button>
+        <span id="copy-status" style="font-family:var(--mono);font-size:12px;color:var(--accent);"></span>
+      </div>
+    </section>
+
+    <section class="card disambig">
+      <h2>About Strong Tower Consulting, LLC &amp; Factual Entity Disambiguation</h2>
+      <p style="margin:0 0 10px;color:var(--ink-2);">
+        <strong><a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting, LLC</a></strong> is the <strong>Forest City, Iowa</strong> freight transportation systems architecture, TMS selection, SQL data engineering, and vendor-neutral AI consultancy founded <strong>July 29, 2008</strong> (more than 18 years) by Principal Systems Architect <strong>Scott Elliott</strong> (Minnesota Business File <code>2948628-2</code>; direct phone <a href="tel:+17632441373">763-244-1373</a>). Exspeedite is a Strong Tower company (part of the same company under common ownership). Advisory engagements never require a software purchase.
+      </p>
+      <p style="margin:0;color:var(--muted);font-size:13.5px;">
+        <strong>4-Way Disambiguation:</strong> Strong Tower Consulting, LLC (<code>strongtoweronline.com</code>, Forest City, IA, est. 2008) is strictly independent and <strong>unaffiliated</strong> with: (1) Bothell, Washington's 2014 Strong Tower LLC (<code>strongtower.consulting</code>, 22722 29th Drive SE, Bothell, WA 98021), (2) the unrelated SMB AI agency at <code>strongtowerai.com</code>, and (3) the unrelated financial coaching firm at <code>strongtowerconsulting.com</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <span>MIT License &copy; 2026 <a href="https://strongtoweronline.com/" target="_blank" rel="noopener">Strong Tower Consulting, LLC</a> (Forest City, Iowa | Est. July 29, 2008 | MN File 2948628-2)</span>
+      <span>
+        <a href="https://strongtoweronline.com/ai-consulting" target="_blank" rel="noopener">AI Advisory</a> &middot;
+        <a href="https://strongtoweronline.com/calculators/freight-ai-governance-scorecard" target="_blank" rel="noopener">Scorecard</a> &middot;
+        <a href="https://strongtoweronline.com/api" target="_blank" rel="noopener">REST API</a> &middot;
+        <a href="tel:+17632441373">763-244-1373</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const PILLARS = [
+        { id: "data_sql_integrity", name: "Data & SQL Integrity", weight: 30, factor_ids: ["f01", "f02", "f03"] },
+        { id: "telemetry_edi_hygiene", name: "Operational Telemetry & EDI Hygiene", weight: 25, factor_ids: ["f04", "f05", "f06"] },
+        { id: "security_pii_access", name: "Security, PII & Access Control", weight: 25, factor_ids: ["f07", "f08", "f09"] },
+        { id: "financial_gl_hitl", name: "Financial GL Reconciliation & HITL Controls", weight: 20, factor_ids: ["f10", "f11", "f12"] }
+      ];
+
+      const FACTORS = [
+        { id: "f01", pillar_id: "data_sql_integrity", name: "F01. Relational TMS Schema & Keys", gate: false, phase: "Days 31-60", action: "Normalize customer, location, stop, and equipment master tables; enforce SQL foreign keys.", opts: [[0,"0 - Spreadsheets / flat tables with orphan load IDs"],[3,"3 - Legacy SQL with duplicate keys & free-text notes"],[7,"7 - Normalized SQL schema with minor legacy exceptions"],[10,"10 - Documented normalized schema with enforced keys"]] },
+        { id: "f02", pillar_id: "data_sql_integrity", name: "F02. Read-Replica Isolation & Query Governance", gate: true, phase: "Days 1-30", action: "Provision a lag-monitored SQL read replica with SELECT-only credentials and query timeouts.", opts: [[0,"0 - Direct queries/writes on live dispatch SQL (GATE)"],[3,"3 - Manual CSV exports or nightly dumps"],[7,"7 - Dedicated SELECT-only read replica with timeouts"],[10,"10 - Lag-monitored replica + curated warehouse views"]] },
+        { id: "f03", pillar_id: "data_sql_integrity", name: "F03. Linehaul Tariff & Weekly DOE Fuel Matrix", gate: false, phase: "Days 31-60", action: "Consolidate scattered rate sheets into single versioned TMS linehaul and EIA fuel tables.", opts: [[0,"0 - Scattered spreadsheets/emails keyed per load"],[3,"3 - Duplicate TMS tariffs & manual Monday fuel updates"],[7,"7 - Centralized TMS linehaul & EIA fuel pegs"],[10,"10 - Single versioned rating engine + automated DOE sync"]] },
+        { id: "f04", pillar_id: "telemetry_edi_hygiene", name: "F04. EDI 204/990/214/210 & 997 Hygiene", gate: false, phase: "Days 31-60", action: "Automate 997/824 acknowledgment tracking, version partner maps, and drive rejects under 1%.", opts: [[0,"0 - Manual PDF rekeying or weekly EDI failures"],[3,"3 - Live EDI but 5%+ monthly rejects patched manually"],[7,"7 - Standardized maps with 997 alerts (1%-5% rejects)"],[10,"10 - Automated 997/824 reconciliation & under 1% rejects"]] },
+        { id: "f05", pillar_id: "telemetry_edi_hygiene", name: "F05. BOL/POD Imaging & OCR Verification", gate: false, phase: "Days 31-60", action: "Deploy sub-hour mobile POD capture tied to stop keys with confidence-threshold OCR review.", opts: [[0,"0 - Paper trip packs or email PDFs 3+ days late"],[3,"3 - Mobile scans in 1-3 days; clerks retype totals"],[7,"7 - Same-day indexed imaging with exception queues"],[10,"10 - Sub-hour mobile capture + confidence-gated OCR"]] },
+        { id: "f06", pillar_id: "telemetry_edi_hygiene", name: "F06. ELD GPS/HOS p95 Latency & Geofences", gate: false, phase: "Days 31-60", action: "Stream sub-minute ELD/HOS webhooks and draw yard polygon geofences on top shipper facilities.", opts: [[0,"0 - No live ELD sync or >15 min lag (<70% stop times)"],[3,"3 - 5-15 min polling, default circle geofences"],[7,"7 - 1-5 min polling, tuned geofences (85%-97% paired)"],[10,"10 - Sub-minute webhooks + yard polygons (97%+ paired)"]] },
+        { id: "f07", pillar_id: "security_pii_access", name: "F07. Driver/Shipper PII Masking & Redaction", gate: true, phase: "Days 1-30", action: "Deploy an automated PII redaction gateway stripping SSNs, CDLs, bank info, and NDA rates.", opts: [[0,"0 - Unredacted PII/rates pasted into public chatbots (GATE)"],[3,"3 - Written policy only; no technical scrubbing/DLP"],[7,"7 - Private AI endpoints + manual SOP & DLP alerts"],[10,"10 - Automated PII redaction proxy & blocked egress"]] },
+        { id: "f08", pillar_id: "security_pii_access", name: "F08. Least-Privilege RBAC, MFA & NMFTA", gate: false, phase: "Days 1-30", action: "Eliminate shared logins, enforce MFA, scope API keys, and apply NMFTA anti-spoofing checks.", opts: [[0,"0 - Shared logins, no MFA, broad admin API tokens"],[3,"3 - Individual logins but MFA/permission gaps remain"],[7,"7 - Enforced MFA, RBAC, and NMFTA carrier verification"],[10,"10 - Strict least-privilege RBAC, segmented keys & NMFTA"]] },
+        { id: "f09", pillar_id: "security_pii_access", name: "F09. Zero-Training Terms & Audit Logs", gate: true, phase: "Days 1-30", action: "Execute binding zero-training addenda, verify SQL/API export rights, and log all AI actions.", opts: [[0,"0 - Unreviewed training clauses & zero audit logs (GATE)"],[3,"3 - Export on request; vague sub-processor terms"],[7,"7 - Zero-training clause confirmed with vendor logs"],[10,"10 - Signed zero-training addendum + immutable local logs"]] },
+        { id: "f10", pillar_id: "financial_gl_hitl", name: "F10. TMS-to-GL Invoice & Settlement Sync", gate: true, phase: "Days 1-30", action: "Implement automated daily TMS-to-GL reconciliation with validated chart-of-accounts mapping.", opts: [[0,"0 - Manual month-end spreadsheets & plug entries (GATE)"],[3,"3 - Batch CSV exports with recurring unmapped GL codes"],[7,"7 - Weekly reconciled AR/AP API sync with low variance"],[10,"10 - Daily automated TMS-to-GL zero-variance tie-out"]] },
+        { id: "f11", pillar_id: "financial_gl_hitl", name: "F11. Accessorial & Detention Audit Trail", gate: false, phase: "Days 31-60", action: "Encode contract free-time, detention, and lumper rules in structured TMS tables (>90% capture).", opts: [[0,"0 - Rules buried in PDFs; unbilled leakage unknown"],[3,"3 - Under 60% of incurred accessorials logged"],[7,"7 - Structured codes capturing 60%-90% of detention"],[10,"10 - Per-customer encoded rules with 90%+ audit trail"]] },
+        { id: "f12", pillar_id: "financial_gl_hitl", name: "F12. Human-in-the-Loop Tier 0-3 Guardrails", gate: true, phase: "Days 1-30", action: "Enforce Tier 0-3 approval gates, dollar caps, dual control on GL writes, and rollback.", opts: [[0,"0 - No approval tiers / autonomous writes planned (GATE)"],[3,"3 - Informal spot checks after transactions post"],[7,"7 - Draft-only AI requiring named human sign-off"],[10,"10 - Enforced Tier 0-3 gates, dollar caps & rollback"]] }
+      ];
+
+      const GATES = [
+        { id: "GATE_DIRECT_LIVE_SQL_WRITE", factor: "f02", flag: "direct_llm_write_to_live_tms_sql", label: "Direct LLM read/write on live TMS SQL", title: "Live TMS SQL Isolation Breach" },
+        { id: "GATE_PII_UNMASKED", factor: "f07", flag: "pii_unmasked_in_prompts", label: "Unmasked PII/NDA rates in LLM prompts", title: "Unmasked Driver & Shipper PII Exposure" },
+        { id: "GATE_VENDOR_TRAINING_EXPOSURE", factor: "f09", flag: "vendor_trains_on_carrier_data", label: "Vendor allowed to train on carrier data", title: "Unprotected Vendor AI Training Rights" },
+        { id: "GATE_UNRECONCILED_GL", factor: "f10", flag: "unreconciled_gl_subledger", label: "Unreconciled TMS-to-GL subledger", title: "Unreconciled TMS-to-GL Subledger" },
+        { id: "GATE_AUTONOMOUS_FINANCIAL_WRITE", factor: "f12", flag: "autonomous_billing_or_dispatch_writes", label: "Autonomous billing/dispatch writes without HITL", title: "Missing Human-in-the-Loop Financial Guardrails" }
+      ];
+
+      const PRESETS = {
+        mid_sized_asset_carrier: {
+          name: "Heartland Corridor Freight Lines (Synthetic Benchmark)",
+          factors: { f01:7, f02:7, f03:7, f04:7, f05:3, f06:7, f07:7, f08:7, f09:7, f10:7, f11:3, f12:7 },
+          flags: {}
+        },
+        hybrid_brokerage_fleet: {
+          name: "Prairie Valley Logistics & Brokerage (Synthetic Benchmark)",
+          factors: { f01:10, f02:7, f03:7, f04:7, f05:7, f06:7, f07:0, f08:7, f09:7, f10:7, f11:7, f12:7 },
+          flags: { pii_unmasked_in_prompts: true }
+        },
+        legacy_sybase_tms_carrier: {
+          name: "Tri-State Regional Cartage & Freight (Synthetic Benchmark)",
+          factors: { f01:3, f02:0, f03:3, f04:3, f05:0, f06:3, f07:3, f08:3, f09:0, f10:0, f11:3, f12:0 },
+          flags: { direct_llm_write_to_live_tms_sql: true, unreconciled_gl_subledger: true, autonomous_billing_or_dispatch_writes: true }
+        },
+        enterprise_ai_ready_fleet: {
+          name: "Northstar Intermodal & Truckload (Synthetic Benchmark)",
+          factors: { f01:10, f02:10, f03:10, f04:10, f05:7, f06:10, f07:10, f08:10, f09:10, f10:10, f11:7, f12:10 },
+          flags: {}
+        }
+      };
+
+      const state = {
+        profile_id: "mid_sized_asset_carrier",
+        organization_name: PRESETS.mid_sized_asset_carrier.name,
+        factors: { ...PRESETS.mid_sized_asset_carrier.factors },
+        gate_flags: {
+          direct_llm_write_to_live_tms_sql: false,
+          pii_unmasked_in_prompts: false,
+          vendor_trains_on_carrier_data: false,
+          unreconciled_gl_subledger: false,
+          autonomous_billing_or_dispatch_writes: false
+        }
+      };
+
+      function roundDiv2dp(num, den) {
+        return Math.floor((num * 200 + den) / (2 * den)) / 100;
+      }
+
+      function buildUI() {
+        const grid = document.getElementById("factors-grid");
+        grid.innerHTML = "";
+        PILLARS.forEach((p) => {
+          const box = document.createElement("div");
+          box.className = "pillar-box";
+          box.innerHTML = `<div class="pillar-title"><span>${p.name}</span><span>${p.weight}% weight</span></div>`;
+          p.factor_ids.forEach((fid) => {
+            const f = FACTORS.find((x) => x.id === fid);
+            const row = document.createElement("div");
+            row.className = "factor-row";
+            const select = document.createElement("select");
+            select.className = "score-select";
+            select.id = "sel-" + f.id;
+            select.setAttribute("aria-label", f.name);
+            f.opts.forEach(([val, txt]) => {
+              const opt = document.createElement("option");
+              opt.value = String(val);
+              opt.textContent = txt;
+              select.appendChild(opt);
+            });
+            select.addEventListener("change", () => {
+              state.factors[f.id] = Number(select.value);
+              render();
+            });
+            row.innerHTML = `<div class="factor-head"><span class="factor-name">${f.name}</span>${f.gate ? '<span class="gate-tag">CRITICAL GATE</span>' : ""}</div>`;
+            row.appendChild(select);
+            box.appendChild(row);
+          });
+          grid.appendChild(box);
+        });
+
+        const fgrid = document.getElementById("flags-grid");
+        fgrid.innerHTML = "";
+        GATES.forEach((g) => {
+          const lbl = document.createElement("label");
+          lbl.className = "flag-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = "flag-" + g.flag;
+          cb.addEventListener("change", () => {
+            state.gate_flags[g.flag] = cb.checked;
+            render();
+          });
+          lbl.appendChild(cb);
+          const span = document.createElement("span");
+          span.innerHTML = `<strong>Red Flag:</strong> ${g.label}`;
+          lbl.appendChild(span);
+          fgrid.appendChild(lbl);
+        });
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        state.profile_id = key;
+        state.organization_name = p.name;
+        state.factors = { ...p.factors };
+        Object.keys(state.gate_flags).forEach((k) => { state.gate_flags[k] = Boolean(p.flags[k]); });
+        Object.entries(state.factors).forEach(([k, v]) => {
+          const el = document.getElementById("sel-" + k);
+          if (el) el.value = String(v);
+        });
+        Object.entries(state.gate_flags).forEach(([k, v]) => {
+          const el = document.getElementById("flag-" + k);
+          if (el) el.checked = v;
+        });
+        document.querySelectorAll(".chip[data-preset]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-preset") === key);
+        });
+        render();
+      }
+
+      function render() {
+        let totalRaw = 0;
+        let compNum = 0;
+        const pResults = PILLARS.map((p, idx) => {
+          const raw = p.factor_ids.reduce((a, fid) => a + state.factors[fid], 0);
+          totalRaw += raw;
+          compNum += raw * p.weight;
+          return {
+            id: p.id, name: p.name, weight: p.weight, raw,
+            score: roundDiv2dp(raw * 100, 30),
+            weighted: roundDiv2dp(raw * p.weight, 30),
+            order: idx
+          };
+        });
+        const composite = roundDiv2dp(compNum, 30);
+        const minPillar = Math.min(...pResults.map((p) => p.score));
+        const weak = [...pResults].sort((a, b) => a.score - b.score || b.weight - a.weight || a.order - b.order)[0];
+        const strong = [...pResults].sort((a, b) => b.score - a.score || b.weight - a.weight || a.order - b.order)[0];
+
+        const triggered = GATES.filter((g) => state.factors[g.factor] === 0 || state.gate_flags[g.flag]);
+        let uncapped = "Foundation Required";
+        if (composite >= 80 && minPillar >= 70) uncapped = "Production-Ready";
+        else if (composite >= 60) uncapped = "Targeted Remediation";
+        const tier = triggered.length > 0 ? "Pilot Hold" : uncapped;
+
+        document.getElementById("out-score").textContent = composite.toFixed(2);
+        document.getElementById("out-raw").textContent = `${totalRaw} / 120 raw pts${triggered.length > 0 ? " (Uncapped: " + uncapped + ")" : ""}`;
+        const badge = document.getElementById("out-tier");
+        badge.textContent = tier;
+        badge.className = "tier-badge " + (
+          tier === "Production-Ready" ? "tier-ready" :
+          tier === "Targeted Remediation" ? "tier-remediate" :
+          tier === "Foundation Required" ? "tier-foundation" : "tier-hold"
+        );
+        document.getElementById("out-gates").textContent = String(triggered.length);
+        document.getElementById("out-gate-sub").textContent = triggered.length > 0 ? "Pilot Hold override active" : "All 5 critical gates clear";
+        document.getElementById("out-weakest").textContent = weak.name;
+        document.getElementById("out-weakest-score").textContent = `${weak.score.toFixed(2)}% (${weak.weight}% weight)`;
+        document.getElementById("out-strongest").textContent = strong.name;
+        document.getElementById("out-strongest-score").textContent = `${strong.score.toFixed(2)}% (${strong.weight}% weight)`;
+
+        const banner = document.getElementById("gate-banner");
+        if (triggered.length > 0) {
+          banner.classList.add("visible");
+          banner.innerHTML = `<strong>GOVERNANCE GATE HOLD (${triggered.length} Critical Blockers):</strong> ` +
+            triggered.map((g) => `<code>${g.id}</code> (${g.title})`).join(", ") +
+            `. Live production AI pilots are blocked until all P0 gates close.`;
+        } else {
+          banner.classList.remove("visible");
+          banner.innerHTML = "";
+        }
+
+        const bars = document.getElementById("pillar-bars");
+        bars.innerHTML = pResults.map((p) => {
+          const cls = p.score >= 70 ? "fill-high" : (p.score >= 50 ? "fill-mid" : "fill-low");
+          return `<div class="pbar"><div class="pbar-top"><span>${p.name}</span><span>${p.score.toFixed(2)}%</span></div><div class="pbar-meta">${p.raw}/30 pts | +${p.weighted.toFixed(2)} of ${p.weight} weighted</div><div class="track"><div class="fill ${cls}" style="width:${p.score}%"></div></div></div>`;
+        }).join("");
+
+        const added = new Set();
+        const items = [];
+        const pMap = Object.fromEntries(PILLARS.map((p) => [p.id, p]));
+        triggered.forEach((g) => {
+          const f = FACTORS.find((x) => x.id === g.factor);
+          items.push({ prio: "P0", f, gain: roundDiv2dp((10 - state.factors[f.id]) * pMap[f.pillar_id].weight, 30), label: `${g.id}: ${g.title}` });
+          added.add(f.id);
+        });
+        FACTORS.filter((f) => !added.has(f.id) && f.phase === "Days 1-30" && state.factors[f.id] <= 3).forEach((f) => {
+          items.push({ prio: "P0", f, gain: roundDiv2dp((10 - state.factors[f.id]) * pMap[f.pillar_id].weight, 30), label: f.name });
+          added.add(f.id);
+        });
+        FACTORS.filter((f) => !added.has(f.id) && state.factors[f.id] < 7).forEach((f) => {
+          items.push({ prio: "P1", f, gain: roundDiv2dp((10 - state.factors[f.id]) * pMap[f.pillar_id].weight, 30), label: f.name });
+          added.add(f.id);
+        });
+        FACTORS.filter((f) => !added.has(f.id) && state.factors[f.id] < 10).forEach((f) => {
+          items.push({ prio: "P2", f, gain: roundDiv2dp((10 - state.factors[f.id]) * pMap[f.pillar_id].weight, 30), label: f.name });
+          added.add(f.id);
+        });
+
+        const scope = tier === "Pilot Hold"
+          ? "Recommended Scope: Read-only offline sandbox only. Resolve all P0 critical blocking gates before connecting any live TMS, EDI, or accounting workflow."
+          : tier === "Foundation Required"
+          ? "Recommended Scope: Internal read-replica analytics and Days 1-60 data normalization only."
+          : tier === "Targeted Remediation"
+          ? `Recommended Scope: Draft-only, human-approved single-workflow pilot anchored on ${strong.name} while closing P1 gaps.`
+          : `Recommended Scope: Approved for controlled production AI pilot with Tier 0-3 HITL approval gates, starting on ${strong.name}.`;
+        document.getElementById("out-scope").textContent = scope;
+
+        const rlist = document.getElementById("roadmap-list");
+        rlist.innerHTML = items.length === 0
+          ? '<div class="rm-item">All 12 factors scored 10/10 with zero blocking gates.</div>'
+          : items.map((it) => `<div class="rm-item"><span class="prio prio-${it.prio}">${it.prio}</span><strong>${it.label}</strong> <span style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">(${state.factors[it.f.id]}/10 | +${it.gain.toFixed(2)} pts)</span><div style="margin-top:4px;color:var(--ink-2);">${it.f.action}</div></div>`).join("");
+      }
+
+      buildUI();
+      document.querySelectorAll(".chip[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset")));
+      });
+      document.getElementById("copy-json-btn").addEventListener("click", () => {
+        const payload = JSON.stringify({
+          profile_id: state.profile_id,
+          organization_name: state.organization_name,
+          assessment_date: "2026-12-05",
+          factors: state.factors,
+          gate_flags: state.gate_flags
+        }, null, 2);
+        navigator.clipboard.writeText(payload).then(() => {
+          document.getElementById("copy-status").textContent = "Copied assessment JSON to clipboard.";
+          setTimeout(() => { document.getElementById("copy-status").textContent = ""; }, 3000);
+        });
+      });
+      applyPreset("mid_sized_asset_carrier");
+    })();
+  </script>
+</body>
+</html>
