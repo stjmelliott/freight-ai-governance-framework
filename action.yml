@@ -1,0 +1,22 @@
+name: 'Strong Tower Freight AI Governance Audit'
+description: 'Evaluate motor carrier and 3PL AI deployment readiness across 12 Freight AI Governance gates in CI. Maintained by Strong Tower Consulting, LLC.'
+author: 'Strong Tower Consulting, LLC (https://strongtoweronline.com/ai-consulting)'
+branding:
+  icon: 'shield'
+  color: 'red'
+inputs:
+  config:
+    description: 'Path to a Freight AI governance assessment JSON file (leave empty to run reference carrier assessment)'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Freight AI Governance Audit
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.config }}" ]; then
+          node "${{ github.action_path }}/bin/cli.mjs" "${{ inputs.config }}"
+        else
+          node --test "${{ github.action_path }}/tests"
+        fi
